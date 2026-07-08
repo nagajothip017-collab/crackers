@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="C:\Users\User\Desktop\html\new.css">
+</head>
+<style>
+   * {
+    box-sizing: border-box;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+  }
+  body { 
+    margin: auto;
+    padding: auto;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(90deg, #6e63cd, #7b4eae);
+    color: #333;
+    text-align: center;
+    padding: 40px 20px;
+    
+  }
+  header {
+    background-color: #0a7a7f;
+    color: white;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    font-weight: 700;
+  }
+  header:hover{
+    background-color: rgb(91, 63, 175);
+  }
+  nav ul li:hover{
+    transform:scale(1.4);
+  }
+  nav{
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .logo {
+    font-family: 'Georgia', serif;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-right: -750px;
+  }
+  .logo-subtitle {
+    font-size: 0.75rem;
+    font-family: monospace;
+    font-weight: 400;
+    letter-spacing: 3px;
+    opacity: 0.8;
+    text-transform: uppercase;
+    margin-right: -700px;
+  }
+  nav li{
+    margin-right: 80px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    margin-right: 80px;
+  }
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    align-items: center;
+    font-weight: 600;
+    margin-right: -800px;
+    
+  }
+  nav ul li i {
+    font-size: 1.15rem;
+  }
+  
+  nav ul li.safety-tips {
+    background: rgba(255 255 255 / 0.2);
+    padding: 6px 14px;
+    border-radius: 40px;
+    font-weight: 700;
+    color: #ffd700;
+  }
+  nav ul li.safety-tips i {
+    color: #ffd700;
+  }
+  nav ul li{
+      background: rgba(255 255 255 / 0.2);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 80;
+      margin-right: 30px;
+      margin-left: 15px;
+      align-items: center;
+      gap: 8px;
+  }
+nav ul li::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    right: -10px;
+    top: -5px;
+    bottom: -5px;
+    background: rgba(255 255 255 / 0.1);
+    border-radius: 40px;
+    z-index: -1;
+  }
+
+  /* Banner slider */
+  .banner {
+    position: relative;
+    max-height: 430px;
+    overflow: hidden;
+    user-select: none;
+  }
+  .banner img {
+    width: 100%;
+    max-height: 430px;
+    object-fit: cover;
+    display: none;
+    transition: opacity 0.5s ease;
+  }
+  .banner img.active {
+    display: block;
+    opacity: 1;
+  }
+  .nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0 0 0 / 0.3);
+    color: white;
+    font-size: 2rem;
+    padding: 8px 14px;
+    border-radius: 50%;
+    cursor: pointer;
+    user-select: none;
+    z-index: 10;
+    transition: background 0.3s ease;
+  }
+  .nav-arrow:hover {
+    background: rgba(0 0 0 / 0.6);
+  }
+  .nav-arrow.left {
+    left: 15px;
+  }
+  .nav-arrow.right {
+    right: 15px;
+  }
+
+
+    /* ---------- Header / Section Title ---------- */
+    .cart-header {
+      background: #c62828;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      font-size: 2em;
+      font-weight: 600;
+    }
+
+    /* ---------- Product Section ---------- */
+    .category {
+      background: #1976d2;
+      color: #fff;
+      padding: 10px 20px;
+      font-weight: 600;
+      border-radius: 8px;
+      margin: 20px;
+      display: inline-block;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .product-card {
+      background: #e3f2fd;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      padding: 15px;
+      text-align: center;
+      position: relative;
+    }
+
+    .product-card img {
+      width: 100%;
+      border-radius: 10px;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .discount {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: #d32f2f;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.8em;
+      font-weight: 600;
+    }
+
+    .product-card h4 {
+      margin-top: 10px;
+      font-size: 1.1em;
+    }
+
+    .price {
+      color: #1565c0;
+      font-weight: 600;
+      font-size: 1.2em;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #777;
+      margin-left: 10px;
+    }
+
+    .qty-controls {
+      margin: 10px 0;
+    }
+
+    .qty-controls button {
+      background: #d32f2f;
+      color: #fff;
+      border: none;
+      padding: 5px 10px;
+      margin: 0 5px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .qty-controls input {
+      width: 50px;
+      text-align: center;
+      font-size: 1em;
+      padding: 4px;
+      border-radius: 4px;
+      border: 1px solid #aaa;
+    }
+
+    .total {
+      background: #ffeb3b;
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+</style>
+<body>
+  <header>
+  <div>
+    <center>
+           <div class="logo">YASH CRACKERS</div>
+            <div class="logo-subtitle">YOUR DIWALI WITH OUR CRACKERS</div>
+    </center>
+    <nav>
+      <ul>
+      <li><form action="c:\Users\User\Desktop\html\crackers/new.html"><i class="fa fa-home"></i> Home</form></li>
+      <li><i class="fa fa-info-circle"></i> About Us</li>
+      <li class="safety-tips"><i class="fa fa-shield-alt"></i> Safety Tips</li>
+      <li><i class="fa fa-shopping-cart"></i> Get Estimate</li>
+      <li><i class="fa fa-search"></i> Edit Estimate</li>
+      <li><i class="fa fa-envelope"></i> Contact</li>
+    </ul>
+
+    </nav>
+    
+ 
+  </div>
+  
+</header>
+
+    <div class="cart-header"><i class="fa-solid fa-cart-shopping"></i> Quick Cart</div>
+  <div class="category"><i class="fa-solid fa-fire"></i> ONE SOUND CRACKERS</div>
+
+  <div class="products">
+    <div class="product-card">
+      <img src="C:\Users\User\Desktop\html\assets\c1.jpg" alt="">
+      <span class="discount">80% OFF</span>
+      <h4>2 3/4 INCH BIRD</h4>
+      <p><span class="price">₹9.00</span> <span class="old-price">₹45.00</span></p>
+      <div class="qty-controls">
+        <button>-</button>
+        <input type="text" value="0">
+        <button>+</button>
+      </div>
+      <span class="total">₹0.00</span>
+    </div>
+
+    <div class="product-card">
+      <img src="C:\Users\User\Desktop\html\assets\c2.jpg" alt="">
+      <span class="discount">80% OFF</span>
+      <h4>3 1/2 INCH KUMKI / SUPERMAN</h4>
+      <p><span class="price">₹14.00</span> <span class="old-price">₹68.00</span></p>
+      <div class="qty-controls">
+        <button>-</button>
+        <input type="text" value="0">
+        <button>+</button>
+      </div>
+      <span class="total">₹0.00</span>
+    </div>
+     <div class="product-card">
+      <img src="C:\Users\User\Desktop\html\assets\c3.jpg" alt="">
+      <span class="discount">80% OFF</span>
+      <h4>3 1/2 INCH LAKSHMI</h4>
+      <p><span class="price">₹14.00</span> <span class="old-price">₹16.00</span></p>
+      <div class="qty-controls">
+        <button>-</button>
+        <input type="text" value="0">
+        <button>+</button>
+      </div>
+      <span class="total">₹0.00</span>
+    </div>
+    <div class="product-card">
+      <img src="C:\Users\User\Desktop\html\assets\c4.jpg" alt="">
+      <span class="discount">80% OFF</span>
+      <h4>4 INCH BEN 10 CRACKERS</h4>
+      <p><span class="price">₹14.00</span> <span class="old-price">₹24.00</span></p>
+      <div class="qty-controls">
+        <button>-</button>
+        <input type="text" value="0">
+        <button>+</button>
+      </div>
+      <span class="total">₹0.00</span>
+    </div>
+
+  </div>
+</body>
+</html>
